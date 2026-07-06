@@ -1,0 +1,64 @@
+name: Printer compatibility report
+description: Report whether a legacy HP printer works after patching/installing drivers
+title: "[Printer report] HP <model> on macOS <version>"
+labels: [printer-report]
+body:
+  - type: input
+    id: printer_model
+    attributes:
+      label: Printer model
+      placeholder: HP LaserJet P1109w
+    validations:
+      required: true
+  - type: input
+    id: macos_version
+    attributes:
+      label: macOS version
+      placeholder: macOS Tahoe 26.5.1
+    validations:
+      required: true
+  - type: dropdown
+    id: architecture
+    attributes:
+      label: Mac architecture
+      options:
+        - Apple Silicon
+        - Intel
+        - Unsure
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection method
+      options:
+        - USB
+        - Wi-Fi
+        - Ethernet
+        - IPP
+        - JetDirect / socket
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: driver_selected
+    attributes:
+      label: Driver selected in Printers & Scanners
+      placeholder: HP LaserJet Professional P1100w, 6.9
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Works
+        - Installs but does not print
+        - Installer fails
+        - Printer not detected
+        - Partial success
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes / steps that mattered
+      placeholder: Reset printing system, connected over USB first, manually selected P1100w driver, etc.
